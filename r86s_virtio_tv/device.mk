@@ -16,10 +16,7 @@ PRODUCT_SOONG_NAMESPACES += \
 PRODUCT_VENDOR_PROPERTIES += \
     ro.vendor.hwc.drm.hdcp.enabled=true
 
-# Upstream virtio_x86_64-graphics.rc selects the native i915 path only when
-# ro.vendor.graphics.gpu=i915. "intel" does not match that predicate.
-PRODUCT_VENDOR_PROPERTIES += \
-    ro.vendor.graphics.gpu=i915
+# GPU selection remains owned by the upstream init and GRUB boot arguments.
 
 # Widevine L3 is integrated independently of physical HDMI HDCP.
 # Celadon's SDK/daemon is not packaged in this source-only draft: its HWC2
