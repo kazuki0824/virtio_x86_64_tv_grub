@@ -15,3 +15,11 @@ PRODUCT_SOONG_NAMESPACES += \
 # R86S requests HDMI link protection through its existing DRM/KMS composer.
 PRODUCT_VENDOR_PROPERTIES += \
     ro.vendor.hwc.drm.hdcp.enabled=true
+
+# GPU selection remains owned by the upstream init and GRUB boot arguments.
+
+# Widevine L3 is integrated independently of physical HDMI HDCP.
+# Celadon's SDK/daemon is not packaged in this source-only draft: its HWC2
+# libhwcservice bridge has not yet been adapted to the HWC3-owned DRM/KMS path.
+# This is NOT evidence that hdcpd/libhdcpsdk are inherently unnecessary.
+# Do not enable an HWC2 HAL, HWC2-to-HWC3 adapter, or second DRM-master HWC.
