@@ -1,0 +1,2 @@
+# DRM composer policy; reuse the existing HWC-only vendor property type.
+ro.vendor.hwc.drm.hdcp.enabled u:object_r:vendor_hwcomposer_prop:s0 exact bool
