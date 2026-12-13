@@ -11,3 +11,7 @@ PRODUCT_COPY_FILES += \
 
 PRODUCT_SOONG_NAMESPACES += \
     $(DEVICE_PRODUCT_PATH)
+
+# R86S requests HDMI link protection through its existing DRM/KMS composer.
+PRODUCT_VENDOR_PROPERTIES += \
+    ro.vendor.hwc.drm.hdcp.enabled=true
